@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced E-Commerce Review & Returns Predictor</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>E-Commerce Returns Predictor</h1>
+        <div class="subtitle">AI-powered analysis for product returns and review authenticity</div>
+        
+        <div class="form-section">
+            <form id="predict-form">
+                <div class="field-row">
+                    <label for="category">Product Category</label>
+                    <select id="category" name="category">
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="home">Home</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <label for="price">Price ($)</label>
+                    <input id="price" name="price" type="number" step="0.01" value="120" />
+                </div>
+                <div class="field-row">
+                    <label for="discount">Discount (%)</label>
+                    <input id="discount" name="discount" type="number" step="0.1" value="10" />
+                </div>
+                <div class="field-row">
+                    <label for="rating">Rating (1-5)</label>
+                    <input id="rating" name="rating" type="number" step="0.1" min="1" max="5" value="4" />
+                </div>
+                <div class="field-row">
+                    <label for="delivery_time">Delivery Time (days)</label>
+                    <input id="delivery_time" name="delivery_time" type="number" step="0.1" value="4" />
+                </div>
+                <div class="field-row">
+                    <label for="review_text">Customer Review</label>
+                    <textarea id="review_text" name="review_text" placeholder="Enter the customer review text here...">The product works well, but delivery was slower than expected.</textarea>
+                </div>
+                <button type="submit">Analyze Review</button>
+            </form>
+        </div>
+
+        <div id="result-card" class="result-card hidden">
+            <h2>📊 Prediction Results</h2>
+            
+            <div class="result-row">
+                <strong>Return Prediction:</strong>
+                <span id="return_prediction"></span>
+            </div>
+            
+            <div class="result-row">
+                <strong>Return Probability:</strong>
+                <span id="return_probability"></span>
+            </div>
+            
+            <div class="result-row">
+                <strong>Risk Score (0-100):</strong>
+                <span class="risk-score" id="risk_score"></span>
+            </div>
+            
+            <div class="result-row">
+                <strong>Sentiment:</strong>
+                <span id="sentiment_result" class="sentiment-positive"></span>
+            </div>
+            
+            <div class="result-row">
+                <strong>Review Authenticity:</strong>
+                <span id="fake_review_label"></span>
+                <span id="fake_review_score" style="margin-left: 8px; color: #7f8c8d;">(<span id="fake_score_pct"></span>% suspicion)</span>
+            </div>
+
+            <div class="suggestions-box">
+                <strong>💡 Business Recommendations:</strong>
+                <ul id="suggestions"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
